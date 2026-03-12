@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Escritos de Esteban Romero</title>
+
+<style>
+
+body{
+font-family: Arial;
+background-color:#f4f4f4;
+margin:0;
+}
+
+header{
+background:#222;
+color:white;
+text-align:center;
+padding:30px;
+}
+
+section{
+padding:40px;
+max-width:900px;
+margin:auto;
+}
+
+.historia{
+background:white;
+padding:20px;
+margin-bottom:20px;
+border-radius:10px;
+}
+
+.historia img{
+display:block;
+margin:auto;
+width:100%;
+max-width:200px;
+height: 100%;
+max-height:200px;
+object-fit:cover;
+border-radius:10px;
+}
+
+a{
+color:#0066cc;
+text-decoration:none;
+font-weight:bold;
+}
+
+footer{
+text-align:center;
+padding:20px;
+background:#222;
+color:white;
+}
+
+.menu-btn{
+font-size:30px;
+background:none;
+border:none;
+color:white;
+position:absolute;
+left:20px;
+top:20px;
+cursor:pointer;
+}
+
+.menu{
+height:100%;
+width:0;
+position:fixed;
+top:0;
+left:0;
+background-color:#111;
+overflow-x:hidden;
+transition:0.3s;
+padding-top:60px;
+}
+
+.menu a{
+padding:10px 30px;
+text-decoration:none;
+font-size:20px;
+color:white;
+display:block;
+}
+
+.menu a:hover{
+color:#00bfff;
+background-color:#333;
+}
+
+.menu h3{
+color:#00bfff;
+padding:10px 30px;
+margin-top:20px;
+font-size:18px;
+letter-spacing:1px;
+}
+
+.cerrar{
+position:absolute;
+top:20px;
+right:25px;
+font-size:40px;
+}
+
+.contenedor-historias{
+display:flex;
+gap:30px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.tarjeta{
+background:white;
+width:300px;
+padding:20px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.2);
+text-align:center;
+transition:0.3s;
+}
+
+.tarjeta:hover{
+transform:translateY(-10px);
+box-shadow:0 10px 20px rgba(0,0,0,0.3);
+}
+
+.tarjeta img{
+width:100%;
+height:400px;
+object-fit:cover;
+border-radius:10px;
+}
+
+.tarjeta a{
+display:inline-block;
+margin-top:10px;
+background:#222;
+color:white;
+padding:8px 15px;
+border-radius:5px;
+text-decoration:none;
+}
+
+.tarjeta a:hover{
+background:#444;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="menu-container"></div>
+<div id="header-container"></div>
+
+<section>
+
+<h2>Sobre mí</h2>
+
+<p>
+Soy ingeniero de sistemas y escribo historias de ficción como una forma de explorar personajes,
+emociones y dilemas humanos. Mis relatos suelen desarrollarse en contextos históricos
+o simbólicos donde el deseo, el poder y la identidad entran en conflicto.
+</p>
+
+</section>
+
+<section>
+
+<h2>Mis historias</h2>
+
+<div class="contenedor-historias">
+
+<div class="tarjeta">
+
+<img src="imagenes/1.png">
+
+<h3>Historia del Convento</h3>
+
+<p>
+Un convento donde los jóvenes internos son clasificados según sus pecados,
+en un sistema de control espiritual y emocional.
+</p>
+
+<a href="convento.html">Leer historia</a>
+
+</div>
+
+
+<div class="tarjeta">
+
+<img src="imagenes/2.png">
+
+<h3>Historia de la Hacienda</h3>
+
+<p>
+Relato ambientado en una plantación donde el poder se corrompe
+y la moralidad entra en conflicto.
+</p>
+
+<a href="hacienda.html">Leer historia</a>
+
+</div>
+
+</div>
+
+</section>
+
+<div id="footer-container"></div>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function(){
+
+fetch("menu.html")
+.then(res => res.text())
+.then(data => {
+
+document.getElementById("menu-container").innerHTML = data;
+
+});
+
+fetch("header.html")
+.then(res => res.text())
+.then(data => {
+
+document.getElementById("header-container").innerHTML = data;
+
+});
+
+fetch("footer.html")
+.then(res => res.text())
+.then(data => {
+
+document.getElementById("footer-container").innerHTML = data;
+
+});
+
+});
+
+function abrirMenu(){
+
+let menu = document.getElementById("menuLateral");
+
+if(menu){
+menu.style.width = "250px";
+}
+
+}
+
+function cerrarMenu(){
+
+let menu = document.getElementById("menuLateral");
+
+if(menu){
+menu.style.width = "0";
+}
+
+}
+
+</script>
+
+</body>
+
+</html>

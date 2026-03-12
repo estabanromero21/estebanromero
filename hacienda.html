@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<title>Historia de la hacienda</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f4f4f4;
+margin:0;
+}
+
+header{
+background:#222;
+color:white;
+text-align:center;
+padding:30px;
+}
+
+footer{
+text-align:center;
+padding:20px;
+background:#222;
+color:white;
+}
+
+.contenido{
+max-width:900px;
+margin:auto;
+padding:40px;
+background:white;
+}
+
+img{
+display:block;
+margin:auto;
+max-width:400px;
+width:100%;
+height:auto;
+border-radius:10px;
+}
+
+a{
+display:inline-block;
+margin-top:20px;
+color:#0066cc;
+font-weight:bold;
+}
+
+.portada img{
+width:100%;
+max-height:500px;
+object-fit:cover;
+}
+
+.menu-btn{
+font-size:30px;
+background:none;
+border:none;
+color:white;
+position:absolute;
+left:20px;
+top:20px;
+cursor:pointer;
+}
+
+.menu{
+height:100%;
+width:0;
+position:fixed;
+top:0;
+left:0;
+background-color:#111;
+overflow-x:hidden;
+transition:0.3s;
+padding-top:60px;
+}
+
+.menu a{
+padding:10px 30px;
+text-decoration:none;
+font-size:20px;
+color:white;
+display:block;
+}
+
+.menu a:hover{
+color:#00bfff;
+background-color:#333;
+}
+
+.menu h3{
+color:#00bfff;
+padding:10px 30px;
+margin-top:20px;
+font-size:18px;
+letter-spacing:1px;
+}
+
+.cerrar{
+position:absolute;
+top:20px;
+right:25px;
+font-size:40px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+    <button class="menu-btn" onclick="abrirMenu()">☰</button>
+
+<h1>La hacienda</h1>
+
+</header>
+
+
+<div class="contenido">
+
+<img src="imagenes/2.png">
+
+<h2>Resumen</h2>
+
+<p>
+Relato ambientado en una plantación antes de la abolición de la esclavitud, donde el poder
+y el deseo generan una relación compleja entre dos personajes.
+</p>
+
+<h2>Inspiración</h2>
+
+<p>
+Siempre será para mi un asombro la crueldad del humano segun su contexto historico.
+¿Pensar que son superiores simplemente porque si? 
+
+Impresionante, pero más impresionante es encontrar las maneras de corromper esas reglas.
+Eso es justo lo que busaba: destruir el sistema de poder, y ver cómo eso se vuelve un juego de manipulación.
+</p>
+
+
+</div>
+
+<div id="menu-container"></div>
+
+<div id="footer-container"></div>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function(){
+
+fetch("menu.html")
+.then(res => res.text())
+.then(data => {
+
+document.getElementById("menu-container").innerHTML = data;
+
+});
+
+fetch("header.html")
+.then(res => res.text())
+.then(data => {
+
+document.getElementById("header-container").innerHTML = data;
+
+});
+
+fetch("footer.html")
+.then(res => res.text())
+.then(data => {
+
+document.getElementById("footer-container").innerHTML = data;
+
+});
+
+});
+
+function abrirMenu(){
+
+let menu = document.getElementById("menuLateral");
+
+if(menu){
+menu.style.width = "250px";
+}
+
+}
+
+function cerrarMenu(){
+
+let menu = document.getElementById("menuLateral");
+
+if(menu){
+menu.style.width = "0";
+}
+
+}
+
+</script>
+
+</body>
+
+</html>
